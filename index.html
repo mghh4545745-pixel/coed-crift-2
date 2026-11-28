@@ -6082,5 +6082,382 @@ ${snippet || cleanBody.slice(0, 180)}
     })();
   </script>
 
+
+  <!-- ==================== Air Gesture Remote Control (MediaPipe Hands) ==================== -->
+<style>
+  .cc-gesture-fab {
+    position: fixed;
+    left: 16px;
+    bottom: 18px;
+    z-index: 230;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 13px;
+    border-radius: 9999px;
+    border: 1px solid rgba(34, 211, 238, 0.5);
+    background: rgba(9, 15, 28, 0.92);
+    color: #cffafe;
+    font-family: 'Cairo', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65), 0 0 18px rgba(6, 182, 212, 0.22);
+    backdrop-filter: blur(12px);
+    transition: all 0.22s ease;
+  }
+  .cc-gesture-fab:hover {
+    border-color: #22d3ee;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.75), 0 0 24px rgba(6, 182, 212, 0.4);
+  }
+  .cc-gesture-fab.is-active {
+    background: rgba(8, 51, 68, 0.95);
+    border-color: #34d399;
+    color: #a7f3d0;
+    box-shadow: 0 0 24px rgba(16, 185, 129, 0.38);
+  }
+  .cc-gesture-pip {
+    position: fixed;
+    left: 16px;
+    bottom: 66px;
+    z-index: 235;
+    width: 224px;
+    border-radius: 18px;
+    border: 1px solid rgba(34, 211, 238, 0.5);
+    background: rgba(9, 15, 28, 0.96);
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.8), 0 0 24px rgba(6, 182, 212, 0.22);
+    overflow: hidden;
+    backdrop-filter: blur(14px);
+    font-family: 'Cairo', sans-serif;
+  }
+  .cc-gesture-pip.hidden {
+    display: none !important;
+  }
+  .cc-gesture-pip-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 10px;
+    border-bottom: 1px solid #1e293b;
+    background: rgba(2, 6, 23, 0.92);
+    font-size: 10px;
+    font-weight: 900;
+    color: #67e8f9;
+  }
+  .cc-gesture-pip-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .cc-gesture-btn-help {
+    border: none;
+    border-radius: 5px;
+    background: #1e293b;
+    padding: 2px 7px;
+    font-size: 10px;
+    font-weight: 800;
+    color: #e2e8f0;
+    cursor: pointer;
+  }
+  .cc-gesture-btn-stop {
+    border-radius: 5px;
+    background: rgba(244, 63, 94, 0.2);
+    border: 1px solid rgba(244, 63, 94, 0.45);
+    padding: 2px 7px;
+    font-size: 10px;
+    font-weight: 800;
+    color: #fda4af;
+    cursor: pointer;
+  }
+  .cc-gesture-video-wrap {
+    position: relative;
+    width: 100%;
+    height: 146px;
+    background: #020617;
+  }
+  .cc-gesture-video-wrap video,
+  .cc-gesture-video-wrap canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1);
+  }
+  .cc-gesture-status-bar {
+    padding: 8px 10px;
+    font-size: 11px;
+    font-weight: 800;
+    color: #67e8f9;
+    text-align: center;
+    border-top: 1px solid rgba(30, 41, 59, 0.9);
+    background: rgba(15, 23, 42, 0.92);
+  }
+</style>
+
+<button id="cc-gesture-toggle-btn" type="button" class="cc-gesture-fab" title="تشغيل/إيقاف التحكم عن بعد بإشارات اليد">
+  <span>🖐️</span>
+  <span id="cc-gesture-btn-label">تحكم عن بعد</span>
+</button>
+
+<div id="cc-gesture-pip" class="cc-gesture-pip hidden" aria-live="polite">
+  <div class="cc-gesture-pip-header">
+    <span>Air Gesture Remote</span>
+    <div class="cc-gesture-pip-actions">
+      <button id="cc-gesture-help-btn" type="button" title="دليل الحركات" class="cc-gesture-btn-help">؟</button>
+      <button id="cc-gesture-stop-btn" type="button" title="إيقاف الكاميرا" class="cc-gesture-btn-stop">إيقاف</button>
+    </div>
+  </div>
+  <div class="cc-gesture-video-wrap">
+    <video id="cc-gesture-video" playsinline muted></video>
+    <canvas id="cc-gesture-canvas" width="320" height="240"></canvas>
+  </div>
+  <div id="cc-gesture-status" class="cc-gesture-status-bar">في انتظار الكاميرا...</div>
+</div>
+
+<script>
+  (function initAirGestureRemoteForCodeCraft() {
+    const toggleBtn = document.getElementById('cc-gesture-toggle-btn');
+    const btnLabel = document.getElementById('cc-gesture-btn-label');
+    const pipBox = document.getElementById('cc-gesture-pip');
+    const stopBtn = document.getElementById('cc-gesture-stop-btn');
+    const helpBtn = document.getElementById('cc-gesture-help-btn');
+    const videoEl = document.getElementById('cc-gesture-video');
+    const canvasEl = document.getElementById('cc-gesture-canvas');
+    const statusEl = document.getElementById('cc-gesture-status');
+    if (!toggleBtn || !videoEl || !canvasEl) return;
+
+    const ctx = canvasEl.getContext('2d');
+    let isRunning = false;
+    let mediaStream = null;
+    let rafId = null;
+    let handsInstance = null;
+    let mpLoaded = false;
+
+    let anchorPos = null;
+    let lastActionTime = 0;
+    let isPinched = false;
+    let pinchTimes = [];
+    const ACTION_COOLDOWN = 650;
+    const MOVE_THRESHOLD = 0.13;
+
+    function setStatus(text, isHighlight = false) {
+      statusEl.textContent = text;
+      statusEl.style.color = isHighlight ? '#34d399' : '#67e8f9';
+    }
+
+    function loadScript(src) {
+      return new Promise((resolve, reject) => {
+        if (document.querySelector(`script[src="${src}"]`)) return resolve();
+        const s = document.createElement('script');
+        s.src = src;
+        s.crossOrigin = 'anonymous';
+        s.onload = resolve;
+        s.onerror = reject;
+        document.head.appendChild(s);
+      });
+    }
+
+    function isStageVisible(id) {
+      const el = document.getElementById(id);
+      return Boolean(el && !el.classList.contains('hidden'));
+    }
+
+    function executeGestureAction(type) {
+      if (type === 'UP') {
+        setStatus('⬆️ رفع لأعلى: تمرير لأعلى', true);
+        window.scrollBy({ top: -320, behavior: 'smooth' });
+      } else if (type === 'DOWN') {
+        setStatus('⬇️ خفض لأسفل: تمرير لأسفل', true);
+        window.scrollBy({ top: 320, behavior: 'smooth' });
+      } else if (type === 'RIGHT') {
+        setStatus('➡️ يمين: التالي', true);
+        if (isStageVisible('stage-3')) {
+          document.getElementById('btn-orbit-next')?.click();
+        } else {
+          const nextBtn = document.querySelector('#btn-orbit-next, [data-next], .next, #next');
+          if (nextBtn) nextBtn.click();
+          else window.scrollBy({ left: 260, behavior: 'smooth' });
+        }
+      } else if (type === 'LEFT') {
+        setStatus('⬅️ شمال: السابق', true);
+        if (isStageVisible('stage-3')) {
+          document.getElementById('btn-orbit-prev')?.click();
+        } else {
+          const prevBtn = document.querySelector('#btn-orbit-prev, [data-prev], .prev, #prev');
+          if (prevBtn) prevBtn.click();
+          else window.scrollBy({ left: -260, behavior: 'smooth' });
+        }
+      } else if (type === 'DOUBLE_CLICK') {
+        setStatus('👌 نقرة مزدوجة = ضغطة!', true);
+        if (isStageVisible('stage-3')) {
+          const modalOpen = !document.getElementById('modal-person-profile')?.classList.contains('hidden');
+          if (modalOpen) {
+            document.getElementById('btn-open-profile-article-page')?.click();
+            return;
+          }
+          const featuredBtn = document.getElementById('btn-open-featured-modal');
+          if (featuredBtn) {
+            featuredBtn.click();
+            return;
+          }
+        }
+        const centerEl = document.elementFromPoint(window.innerWidth / 2, window.innerHeight / 2);
+        const clickable = centerEl?.closest('button, a, [role="button"], input[type="submit"]') || document.activeElement;
+        if (clickable && typeof clickable.click === 'function' && clickable !== document.body) {
+          clickable.click();
+        }
+      }
+    }
+
+    function onHandResults(results) {
+      ctx.clearRect(0, 0, canvasEl.width, canvasEl.height);
+      const landmarksList = results.multiHandLandmarks;
+      if (!landmarksList || landmarksList.length === 0) {
+        anchorPos = null;
+        isPinched = false;
+        setStatus('ارفع يدك أمام الكاميرا...');
+        return;
+      }
+
+      const lm = landmarksList[0];
+      const thumbTip = lm[4];
+      const indexTip = lm[8];
+      const wrist = lm[0];
+      const middleMcp = lm[9];
+
+      ctx.fillStyle = '#22d3ee';
+      for (let i = 0; i < lm.length; i++) {
+        ctx.beginPath();
+        ctx.arc(lm[i].x * canvasEl.width, lm[i].y * canvasEl.height, i === 8 ? 5 : 2.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      const palmSize = Math.hypot(middleMcp.x - wrist.x, middleMcp.y - wrist.y) || 0.15;
+      const pinchDist = Math.hypot(thumbTip.x - indexTip.x, thumbTip.y - indexTip.y);
+      const now = Date.now();
+
+      if (pinchDist < palmSize * 0.34) {
+        if (!isPinched) {
+          isPinched = true;
+          pinchTimes.push(now);
+          pinchTimes = pinchTimes.filter((t) => now - t <= 900);
+          if (pinchTimes.length >= 2 && now - lastActionTime > ACTION_COOLDOWN) {
+            pinchTimes = [];
+            lastActionTime = now;
+            anchorPos = { x: indexTip.x, y: indexTip.y };
+            executeGestureAction('DOUBLE_CLICK');
+            return;
+          }
+        }
+      } else {
+        isPinched = false;
+      }
+
+      if (!anchorPos) {
+        anchorPos = { x: indexTip.x, y: indexTip.y };
+        return;
+      }
+
+      const dx = anchorPos.x - indexTip.x;
+      const dy = indexTip.y - anchorPos.y;
+
+      if (now - lastActionTime > ACTION_COOLDOWN) {
+        if (Math.abs(dx) > MOVE_THRESHOLD || Math.abs(dy) > MOVE_THRESHOLD) {
+          lastActionTime = now;
+          anchorPos = { x: indexTip.x, y: indexTip.y };
+          if (Math.abs(dx) > Math.abs(dy)) {
+            executeGestureAction(dx > 0 ? 'RIGHT' : 'LEFT');
+          } else {
+            executeGestureAction(dy < 0 ? 'UP' : 'DOWN');
+          }
+        }
+      } else {
+        anchorPos = { x: indexTip.x, y: indexTip.y };
+      }
+    }
+
+    async function startGestureControl() {
+      try {
+        pipBox.classList.remove('hidden');
+        setStatus('جاري طلب إذن الكاميرا...');
+        mediaStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: 'user', width: 320, height: 240 },
+          audio: false
+        });
+        videoEl.srcObject = mediaStream;
+        await videoEl.play();
+
+        if (!mpLoaded) {
+          setStatus('جاري تحميل نموذج تتبع اليد...');
+          await loadScript('https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js');
+          mpLoaded = true;
+        }
+
+        if (!handsInstance && window.Hands) {
+          handsInstance = new window.Hands({
+            locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}`
+          });
+          handsInstance.setOptions({
+            maxNumHands: 1,
+            modelComplexity: 0,
+            minDetectionConfidence: 0.65,
+            minTrackingConfidence: 0.6
+          });
+          handsInstance.onResults(onHandResults);
+        }
+
+        isRunning = true;
+        toggleBtn.classList.add('is-active');
+        btnLabel.textContent = 'التحكم يعمل';
+        setStatus('جاهز! حرّك يدك للتحكم');
+
+        const processFrame = async () => {
+          if (!isRunning) return;
+          if (videoEl.readyState >= 2 && handsInstance) {
+            await handsInstance.send({ image: videoEl });
+          }
+          rafId = requestAnimationFrame(processFrame);
+        };
+        rafId = requestAnimationFrame(processFrame);
+      } catch (err) {
+        stopGestureControl();
+        alert('تعذر تشغيل الكاميرا. تأكد من السماح بإذن الكاميرا وفتح الموقع عبر HTTPS أو Localhost.');
+      }
+    }
+
+    function stopGestureControl() {
+      isRunning = false;
+      if (rafId) cancelAnimationFrame(rafId);
+      if (mediaStream) {
+        mediaStream.getTracks().forEach((track) => track.stop());
+        mediaStream = null;
+      }
+      videoEl.srcObject = null;
+      pipBox.classList.add('hidden');
+      toggleBtn.classList.remove('is-active');
+      btnLabel.textContent = 'تحكم عن بعد';
+    }
+
+    toggleBtn.addEventListener('click', () => {
+      if (isRunning) stopGestureControl();
+      else startGestureControl();
+    });
+
+    stopBtn?.addEventListener('click', stopGestureControl);
+
+    helpBtn?.addEventListener('click', () => {
+      alert(
+        'دليل التحكم عن بعد بإشارات اليد:\n' +
+        '⬆️ رفع اليد لأعلى: تمرير لأعلى\n' +
+        '⬇️ خفض اليد لأسفل: تمرير لأسفل\n' +
+        '➡️ تحريك اليد يميناً: التالي (أو تدوير المدار)\n' +
+        '⬅️ تحريك اليد يساراً: السابق (أو تدوير المدار)\n' +
+        '👌 ضم السبابة بالإبهام مرتين سريعاً: فتح البروفايل / المقال أو ضغط العنصر'
+      );
+    });
+  })();
+</script>
 </body>
 </html>
