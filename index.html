@@ -6239,8 +6239,12 @@ ${snippet || cleanBody.slice(0, 180)}
     let lastActionTime = 0;
     let isPinched = false;
     let pinchTimes = [];
-    const ACTION_COOLDOWN = 650;
+    let doubleClickTimer = null;
+
+    const ACTION_COOLDOWN = 500;
     const MOVE_THRESHOLD = 0.13;
+    const MULTI_PINCH_WINDOW = 1400;
+    const DOUBLE_PINCH_WAIT = 360;
 
     function setStatus(text, isHighlight = false) {
       statusEl.textContent = text;
@@ -6262,6 +6266,57 @@ ${snippet || cleanBody.slice(0, 180)}
     function isStageVisible(id) {
       const el = document.getElementById(id);
       return Boolean(el && !el.classList.contains('hidden'));
+    }
+
+    function isModalOpen(id) {
+      const el = document.getElementById(id);
+      return Boolean(el && !el.classList.contains('hidden'));
+    }
+
+    function executeBackNavigation() {
+      setStatus('↩️ 3 ضمات: خروج للصفحة السابقة', true);
+
+      if (isModalOpen('modal-article-image-zoom')) {
+        document.getElementById('close-article-image-zoom-btn')?.click();
+        return;
+      }
+      if (isModalOpen('modal-profile-avatar-zoom')) {
+        document.getElementById('close-profile-avatar-zoom-btn')?.click();
+        return;
+      }
+      if (isModalOpen('modal-person-profile')) {
+        document.getElementById('close-person-profile-btn')?.click();
+        return;
+      }
+      if (isModalOpen('modal-stage2-idea')) {
+        document.getElementById('close-stage2-idea-btn')?.click();
+        return;
+      }
+      if (isModalOpen('modal-dev-login')) {
+        document.getElementById('close-dev-login-btn')?.click();
+        return;
+      }
+      if (isModalOpen('modal-add-profile')) {
+        document.getElementById('close-add-profile-btn')?.click();
+        return;
+      }
+
+      if (isStageVisible('stage-4')) {
+        document.getElementById('btn-back-to-stage3-from-article')?.click();
+        return;
+      }
+      if (isStageVisible('stage-3')) {
+        document.getElementById('btn-back-to-stage2')?.click();
+        return;
+      }
+      if (isStageVisible('stage-2')) {
+        document.getElementById('btn-back-to-stage1')?.click();
+        return;
+      }
+
+      if (window.history.length > 1) {
+        window.history.back();
+      }
     }
 
     function executeGestureAction(type) {
@@ -6290,10 +6345,9 @@ ${snippet || cleanBody.slice(0, 180)}
           else window.scrollBy({ left: -260, behavior: 'smooth' });
         }
       } else if (type === 'DOUBLE_CLICK') {
-        setStatus('👌 نقرة مزدوجة = ضغطة!', true);
+        setStatus('👌 ضغط مرتين = ضغطة', true);
         if (isStageVisible('stage-3')) {
-          const modalOpen = !document.getElementById('modal-person-profile')?.classList.contains('hidden');
-          if (modalOpen) {
+          if (isModalOpen('modal-person-profile')) {
             document.getElementById('btn-open-profile-article-page')?.click();
             return;
           }
@@ -6308,6 +6362,8 @@ ${snippet || cleanBody.slice(0, 180)}
         if (clickable && typeof clickable.click === 'function' && clickable !== document.body) {
           clickable.click();
         }
+      } else if (type === 'TRIPLE_BACK') {
+        executeBackNavigation();
       }
     }
 
@@ -6342,13 +6398,31 @@ ${snippet || cleanBody.slice(0, 180)}
         if (!isPinched) {
           isPinched = true;
           pinchTimes.push(now);
-          pinchTimes = pinchTimes.filter((t) => now - t <= 900);
-          if (pinchTimes.length >= 2 && now - lastActionTime > ACTION_COOLDOWN) {
+          pinchTimes = pinchTimes.filter((t) => now - t <= MULTI_PINCH_WINDOW);
+          anchorPos = { x: indexTip.x, y: indexTip.y };
+
+          if (doubleClickTimer) {
+            clearTimeout(doubleClickTimer);
+            doubleClickTimer = null;
+          }
+
+          if (pinchTimes.length >= 3 && now - lastActionTime > ACTION_COOLDOWN) {
             pinchTimes = [];
             lastActionTime = now;
-            anchorPos = { x: indexTip.x, y: indexTip.y };
-            executeGestureAction('DOUBLE_CLICK');
+            executeGestureAction('TRIPLE_BACK');
             return;
+          }
+
+          if (pinchTimes.length === 2) {
+            setStatus('👌 ضغطتان... انتظر أو اضغط ثالثة للرجوع');
+            doubleClickTimer = setTimeout(() => {
+              doubleClickTimer = null;
+              if (pinchTimes.length === 2 && Date.now() - lastActionTime > ACTION_COOLDOWN) {
+                pinchTimes = [];
+                lastActionTime = Date.now();
+                executeGestureAction('DOUBLE_CLICK');
+              }
+            }, DOUBLE_PINCH_WAIT);
           }
         }
       } else {
@@ -6365,6 +6439,11 @@ ${snippet || cleanBody.slice(0, 180)}
 
       if (now - lastActionTime > ACTION_COOLDOWN) {
         if (Math.abs(dx) > MOVE_THRESHOLD || Math.abs(dy) > MOVE_THRESHOLD) {
+          if (doubleClickTimer) {
+            clearTimeout(doubleClickTimer);
+            doubleClickTimer = null;
+          }
+          pinchTimes = [];
           lastActionTime = now;
           anchorPos = { x: indexTip.x, y: indexTip.y };
           if (Math.abs(dx) > Math.abs(dy)) {
@@ -6429,6 +6508,11 @@ ${snippet || cleanBody.slice(0, 180)}
 
     function stopGestureControl() {
       isRunning = false;
+      if (doubleClickTimer) {
+        clearTimeout(doubleClickTimer);
+        doubleClickTimer = null;
+      }
+      pinchTimes = [];
       if (rafId) cancelAnimationFrame(rafId);
       if (mediaStream) {
         mediaStream.getTracks().forEach((track) => track.stop());
@@ -6454,7 +6538,8 @@ ${snippet || cleanBody.slice(0, 180)}
         '⬇️ خفض اليد لأسفل: تمرير لأسفل\n' +
         '➡️ تحريك اليد يميناً: التالي (أو تدوير المدار)\n' +
         '⬅️ تحريك اليد يساراً: السابق (أو تدوير المدار)\n' +
-        '👌 ضم السبابة بالإبهام مرتين سريعاً: فتح البروفايل / المقال أو ضغط العنصر'
+        '👌 ضم السبابة بالإبهام مرتين: ضغطة (فتح البروفايل / المقال أو العنصر)\n' +
+        '👌👌👌 ضم السبابة بالإبهام 3 مرات: خروج للصفحة السابقة'
       );
     });
   })();
