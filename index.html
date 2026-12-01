@@ -1238,12 +1238,643 @@
       animation: ccDotPulse 1s infinite ease-in-out;
     }
 
+  
+    /* =====================================================================
+       GLOBAL NORMAL / WHITE MODE (APPLIES TO ENTIRE SITE: STAGES 1, 2, 3, 4 & MODALS)
+    ===================================================================== */
+    html.cc-site-normal-mode,
+    body.cc-site-normal-mode {
+      background-color: #f4f6f9 !important;
+      background-image: none !important;
+      color: #0f172a !important;
+      --bg-deep: #f4f6f9;
+      --lamp-accent: #2563eb;
+      --stage2-accent: #2563eb;
+      --stage3-accent: #2563eb;
+      --stage4-accent: #2563eb;
+      --article-font-color: #0f172a;
+    }
+
+    /* All 4 Stages Backgrounds */
+    body.cc-site-normal-mode #stage-1,
+    body.cc-site-normal-mode #stage-2,
+    body.cc-site-normal-mode #stage-3,
+    body.cc-site-normal-mode #stage-4,
+    body.cc-site-normal-mode .lamp-stage-bg,
+    body.cc-site-normal-mode .stage2-bg-cyber,
+    body.cc-site-normal-mode .stage2-bg-violet,
+    body.cc-site-normal-mode .stage2-bg-emerald,
+    body.cc-site-normal-mode .stage2-bg-amber,
+    body.cc-site-normal-mode .cyber-grid-bg,
+    body.cc-site-normal-mode .stage3-bg-cyber,
+    body.cc-site-normal-mode .stage3-bg-nebula,
+    body.cc-site-normal-mode .stage3-bg-emerald,
+    body.cc-site-normal-mode .stage3-bg-solar,
+    body.cc-site-normal-mode .stage4-theme-cyber,
+    body.cc-site-normal-mode .stage4-theme-midnight,
+    body.cc-site-normal-mode .stage4-theme-light,
+    body.cc-site-normal-mode #stage-4.cinema-mode-active {
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%) !important;
+      background-color: #f4f6f9 !important;
+      color: #0f172a !important;
+    }
+
+    /* Dark Containers, Cards & Modals -> Clean White Surfaces */
+    body.cc-site-normal-mode .bg-\[\#060a12\],
+    body.cc-site-normal-mode .bg-\[\#0b1220\]\/90,
+    body.cc-site-normal-mode .bg-\[\#0b1220\]\/95,
+    body.cc-site-normal-mode .bg-\[\#0c1322\],
+    body.cc-site-normal-mode .bg-slate-900,
+    body.cc-site-normal-mode .bg-slate-900\/40,
+    body.cc-site-normal-mode .bg-slate-900\/70,
+    body.cc-site-normal-mode .bg-slate-900\/75,
+    body.cc-site-normal-mode .bg-slate-900\/80,
+    body.cc-site-normal-mode .bg-slate-900\/85,
+    body.cc-site-normal-mode .bg-slate-900\/90,
+    body.cc-site-normal-mode .bg-slate-950,
+    body.cc-site-normal-mode .bg-slate-950\/55,
+    body.cc-site-normal-mode .bg-slate-950\/60,
+    body.cc-site-normal-mode .bg-slate-950\/65,
+    body.cc-site-normal-mode .bg-slate-950\/75,
+    body.cc-site-normal-mode .bg-slate-950\/80,
+    body.cc-site-normal-mode .bg-slate-950\/85,
+    body.cc-site-normal-mode .bg-slate-950\/90,
+    body.cc-site-normal-mode .bg-slate-950\/95,
+    body.cc-site-normal-mode #stage4-workspace-canvas,
+    body.cc-site-normal-mode #stage-4.cinema-mode-active #stage4-workspace-canvas,
+    body.cc-site-normal-mode #stage-4.cinema-mode-active #stage4-main-article-textarea,
+    body.cc-site-normal-mode .cc-command-drawer,
+    body.cc-site-normal-mode #cc-bot-bubble,
+    body.cc-site-normal-mode .cc-gesture-pip,
+    body.cc-site-normal-mode .cc-gesture-pip-header,
+    body.cc-site-normal-mode .cc-gesture-status-bar,
+    body.cc-site-normal-mode .cc-neon-sliders-panel {
+      background: #ffffff !important;
+      background-color: #ffffff !important;
+      color: #0f172a !important;
+      border-color: #cbd5e1 !important;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+    }
+
+    body.cc-site-normal-mode .bg-slate-800,
+    body.cc-site-normal-mode .bg-slate-800\/80,
+    body.cc-site-normal-mode .cc-chip-btn {
+      background: #f1f5f9 !important;
+      background-color: #f1f5f9 !important;
+      color: #1e293b !important;
+      border-color: #cbd5e1 !important;
+    }
+
+    body.cc-site-normal-mode .cc-chip-btn.is-active {
+      background: #dbeafe !important;
+      color: #1d4ed8 !important;
+      border-color: #3b82f6 !important;
+      box-shadow: none !important;
+    }
+
+    /* Colored Tinted Badges & Buttons -> Clean Soft Neutral/Blue Tints */
+    body.cc-site-normal-mode .bg-cyan-500\/10,
+    body.cc-site-normal-mode .bg-cyan-500\/15,
+    body.cc-site-normal-mode .bg-sky-500\/15,
+    body.cc-site-normal-mode .bg-indigo-500\/15,
+    body.cc-site-normal-mode .bg-violet-500\/15,
+    body.cc-site-normal-mode .bg-fuchsia-500\/15,
+    body.cc-site-normal-mode .bg-emerald-500\/15 {
+      background-color: #eff6ff !important;
+      border-color: #bfdbfe !important;
+      color: #1e40af !important;
+    }
+
+    body.cc-site-normal-mode .bg-amber-500\/15 {
+      background-color: #fefce8 !important;
+      border-color: #fde047 !important;
+      color: #854d0e !important;
+    }
+
+    body.cc-site-normal-mode .bg-rose-500\/10,
+    body.cc-site-normal-mode .bg-rose-500\/15 {
+      background-color: #fff1f2 !important;
+      border-color: #fecdd3 !important;
+      color: #be123c !important;
+    }
+
+    /* Primary Gradient Buttons -> Clean Solid Blue */
+    body.cc-site-normal-mode .bg-gradient-to-r,
+    body.cc-site-normal-mode #btn-open-topic-center {
+      background-image: none !important;
+      background-color: #2563eb !important;
+      color: #ffffff !important;
+      border-color: #1d4ed8 !important;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2) !important;
+    }
+
+    /* All Light Text -> High-Contrast Dark Text */
+    body.cc-site-normal-mode .text-white,
+    body.cc-site-normal-mode .text-slate-100,
+    body.cc-site-normal-mode .text-slate-200,
+    body.cc-site-normal-mode #cc-bot-reply-text {
+      color: #0f172a !important;
+    }
+
+    body.cc-site-normal-mode .text-slate-300,
+    body.cc-site-normal-mode .text-slate-400,
+    body.cc-site-normal-mode .text-slate-500 {
+      color: #475569 !important;
+    }
+
+    body.cc-site-normal-mode .text-cyan-200,
+    body.cc-site-normal-mode .text-cyan-300,
+    body.cc-site-normal-mode .text-sky-200,
+    body.cc-site-normal-mode .text-sky-300,
+    body.cc-site-normal-mode .text-indigo-200,
+    body.cc-site-normal-mode .text-violet-200,
+    body.cc-site-normal-mode .text-fuchsia-200,
+    body.cc-site-normal-mode .text-emerald-200,
+    body.cc-site-normal-mode .text-emerald-300 {
+      color: #1d4ed8 !important;
+    }
+
+    body.cc-site-normal-mode .text-amber-200,
+    body.cc-site-normal-mode .text-amber-300 {
+      color: #92400e !important;
+    }
+
+    body.cc-site-normal-mode .text-rose-200,
+    body.cc-site-normal-mode .text-rose-400 {
+      color: #be123c !important;
+    }
+
+    /* Inputs & Textareas */
+    body.cc-site-normal-mode input,
+    body.cc-site-normal-mode textarea,
+    body.cc-site-normal-mode select {
+      background-color: #f8fafc !important;
+      color: #0f172a !important;
+      border-color: #cbd5e1 !important;
+    }
+
+    body.cc-site-normal-mode #stage4-main-article-textarea {
+      color: #0f172a !important;
+      background-color: #ffffff !important;
+    }
+
+    /* Orbit Cards in Stage 3 */
+    body.cc-site-normal-mode .orbit-card {
+      background: #ffffff !important;
+      border-color: #cbd5e1 !important;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.1) !important;
+    }
+    body.cc-site-normal-mode .orbit-card.is-featured {
+      border-color: #2563eb !important;
+      box-shadow: 0 10px 26px rgba(37, 99, 235, 0.2) !important;
+    }
+    body.cc-site-normal-mode #orbit-arena {
+      background-color: #e2e8f0 !important;
+      border-color: #cbd5e1 !important;
+    }
+
+    /* Disable All Neon Glow Animations & Outer Halos */
+    body.cc-site-normal-mode #stage-4.cc-neon-glow-active #stage4-workspace-canvas,
+    body.cc-site-normal-mode #stage4-workspace-canvas,
+    body.cc-site-normal-mode #person-detail-card,
+    body.cc-site-normal-mode .login-panel-unlocked {
+      animation: none !important;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08) !important;
+      border-color: #cbd5e1 !important;
+    }
+    body.cc-site-normal-mode #stage-4.cc-neon-glow-active #stage4-workspace-canvas::before {
+      display: none !important;
+      opacity: 0 !important;
+    }
+
+    /* Floating Widgets & Global Color Switcher */
+    body.cc-site-normal-mode .cc-hud-fab,
+    body.cc-site-normal-mode .cc-gesture-fab,
+    body.cc-site-normal-mode #cc-bot-mode-pill {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border-color: #cbd5e1 !important;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12) !important;
+    }
+
+    .cc-global-theme-fab {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 235;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px;
+      border-radius: 9999px;
+      border: 1px solid rgba(34, 211, 238, 0.55);
+      background: rgba(11, 18, 32, 0.92);
+      backdrop-filter: blur(14px);
+      color: #f8fafc;
+      font-family: 'Cairo', sans-serif;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65), 0 0 18px rgba(0, 242, 254, 0.25);
+      transition: all 0.22s ease;
+    }
+    .cc-global-theme-fab:hover {
+      transform: translateX(-50%) translateY(-1px);
+    }
+    body.cc-site-normal-mode .cc-global-theme-fab {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border-color: #94a3b8 !important;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14) !important;
+    }
+
+  
+    /* === STAGE 1 LIGHTING MODES: WHITE / NIGHT / NEON === */
+    #stage-1.stage1-light-white {
+      background: linear-gradient(160deg, #f8fafc 0%, #e2e8f0 100%) !important;
+      color: #0f172a !important;
+    }
+    #stage-1.stage1-light-white #login-card {
+      background: rgba(255, 255, 255, 0.94) !important;
+      border-color: #cbd5e1 !important;
+      color: #0f172a !important;
+    }
+    #stage-1.stage1-light-white #login-card h1,
+    #stage-1.stage1-light-white #login-card label {
+      color: #0f172a !important;
+    }
+    #stage-1.stage1-light-white #login-card p,
+    #stage-1.stage1-light-white .stage1-lamp-col p {
+      color: #334155 !important;
+    }
+    #stage-1.stage1-light-white #login-card input {
+      background-color: #f8fafc !important;
+      color: #0f172a !important;
+      border-color: #cbd5e1 !important;
+    }
+    #stage-1.stage1-light-white #btn-guest-login {
+      background-color: #f1f5f9 !important;
+      color: #0f172a !important;
+      border-color: #cbd5e1 !important;
+    }
+
+    #stage-1.stage1-light-night {
+      background: #07080a !important;
+      background-image: none !important;
+    }
+
+    #stage-1.stage1-light-neon {
+      background:
+        radial-gradient(circle at 22% 48%, rgba(0, 242, 254, 0.22), transparent 50%),
+        radial-gradient(circle at 78% 50%, rgba(217, 70, 239, 0.16), transparent 55%),
+        linear-gradient(135deg, #060a12 0%, #0d1326 55%, #060a12 100%) !important;
+    }
+    #stage-1.stage1-light-neon #login-card.login-panel-unlocked {
+      box-shadow: 0 0 52px -8px #00f2fe, 0 0 28px -12px #d946ef, 0 24px 60px rgba(0, 0, 0, 0.8) !important;
+      border-color: rgba(0, 242, 254, 0.65) !important;
+    }
+
+  
+    /* =====================================================================
+       UNIVERSAL LIGHTING MODES ACROSS ALL STAGES (WHITE / NIGHT / NEON)
+    ===================================================================== */
+    .cc-universal-light-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 0.75rem;
+      border: 1px solid rgba(34, 211, 238, 0.5);
+      background: rgba(6, 182, 212, 0.15);
+      padding: 0.45rem 0.85rem;
+      font-size: 0.75rem;
+      font-weight: 900;
+      color: #a5f3fc;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .cc-universal-light-btn:hover {
+      border-color: #22d3ee;
+      background: rgba(6, 182, 212, 0.24);
+    }
+
+    /* WHITE MODE across all stages */
+    html.cc-mode-white,
+    body.cc-mode-white {
+      background-color: #f4f6f9 !important;
+      background-image: none !important;
+      color: #0f172a !important;
+      --bg-deep: #f4f6f9;
+      --article-font-color: #0f172a;
+    }
+    body.cc-mode-white #stage-1,
+    body.cc-mode-white #stage-2,
+    body.cc-mode-white #stage-3,
+    body.cc-mode-white #stage-4,
+    body.cc-mode-white .lamp-stage-bg,
+    body.cc-mode-white .stage2-bg-cyber,
+    body.cc-mode-white .stage2-bg-violet,
+    body.cc-mode-white .stage2-bg-emerald,
+    body.cc-mode-white .stage2-bg-amber,
+    body.cc-mode-white .cyber-grid-bg,
+    body.cc-mode-white .stage3-bg-cyber,
+    body.cc-mode-white .stage3-bg-nebula,
+    body.cc-mode-white .stage3-bg-emerald,
+    body.cc-mode-white .stage3-bg-solar,
+    body.cc-mode-white .stage4-theme-cyber,
+    body.cc-mode-white .stage4-theme-midnight,
+    body.cc-mode-white .stage4-theme-light,
+    body.cc-mode-white #stage-4.cinema-mode-active {
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%) !important;
+      background-color: #f4f6f9 !important;
+      color: #0f172a !important;
+    }
+    body.cc-mode-white .bg-\[\#060a12\],
+    body.cc-mode-white .bg-\[\#0b1220\]\/90,
+    body.cc-mode-white .bg-\[\#0b1220\]\/95,
+    body.cc-mode-white .bg-\[\#0c1322\],
+    body.cc-mode-white .bg-slate-900,
+    body.cc-mode-white .bg-slate-900\/40,
+    body.cc-mode-white .bg-slate-900\/70,
+    body.cc-mode-white .bg-slate-900\/75,
+    body.cc-mode-white .bg-slate-900\/80,
+    body.cc-mode-white .bg-slate-900\/85,
+    body.cc-mode-white .bg-slate-900\/90,
+    body.cc-mode-white .bg-slate-950,
+    body.cc-mode-white .bg-slate-950\/55,
+    body.cc-mode-white .bg-slate-950\/60,
+    body.cc-mode-white .bg-slate-950\/65,
+    body.cc-mode-white .bg-slate-950\/75,
+    body.cc-mode-white .bg-slate-950\/80,
+    body.cc-mode-white .bg-slate-950\/85,
+    body.cc-mode-white .bg-slate-950\/90,
+    body.cc-mode-white .bg-slate-950\/95,
+    body.cc-mode-white #stage4-workspace-canvas,
+    body.cc-mode-white #stage-4.cinema-mode-active #stage4-workspace-canvas,
+    body.cc-mode-white #stage-4.cinema-mode-active #stage4-main-article-textarea,
+    body.cc-mode-white .cc-command-drawer,
+    body.cc-mode-white #cc-bot-bubble,
+    body.cc-mode-white .cc-gesture-pip,
+    body.cc-mode-white .cc-gesture-pip-header,
+    body.cc-mode-white .cc-gesture-status-bar,
+    body.cc-mode-white .cc-neon-sliders-panel {
+      background: #ffffff !important;
+      background-color: #ffffff !important;
+      color: #0f172a !important;
+      border-color: #cbd5e1 !important;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+    }
+    body.cc-mode-white .bg-slate-800,
+    body.cc-mode-white .bg-slate-800\/80,
+    body.cc-mode-white .cc-chip-btn {
+      background: #f1f5f9 !important;
+      color: #1e293b !important;
+      border-color: #cbd5e1 !important;
+    }
+    body.cc-mode-white .text-white,
+    body.cc-mode-white .text-slate-100,
+    body.cc-mode-white .text-slate-200,
+    body.cc-mode-white #cc-bot-reply-text {
+      color: #0f172a !important;
+    }
+    body.cc-mode-white .text-slate-300,
+    body.cc-mode-white .text-slate-400,
+    body.cc-mode-white .text-slate-500 {
+      color: #475569 !important;
+    }
+    body.cc-mode-white input,
+    body.cc-mode-white textarea,
+    body.cc-mode-white select {
+      background-color: #f8fafc !important;
+      color: #0f172a !important;
+      border-color: #cbd5e1 !important;
+    }
+    body.cc-mode-white #stage4-main-article-textarea {
+      color: #0f172a !important;
+      background-color: #ffffff !important;
+    }
+    body.cc-mode-white .orbit-card {
+      background: #ffffff !important;
+      border-color: #cbd5e1 !important;
+    }
+    body.cc-mode-white #stage-4.cc-neon-glow-active #stage4-workspace-canvas::before {
+      display: none !important;
+      opacity: 0 !important;
+    }
+    body.cc-mode-white .cc-universal-light-btn {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border-color: #94a3b8 !important;
+    }
+
+    /* FLAT DARK NIGHT MODE (NO NEON, NO GLOW, NO HALO) across all stages */
+    html.cc-mode-night,
+    body.cc-mode-night {
+      background-color: #07080a !important;
+      background-image: none !important;
+      color: #e6e9ef !important;
+      --bg-deep: #07080a;
+      --lamp-accent: #94a3b8;
+      --stage2-accent: #94a3b8;
+      --stage3-accent: #94a3b8;
+      --stage4-accent: #94a3b8;
+      --article-font-color: #e6e9ef;
+    }
+    body.cc-mode-night *,
+    body.cc-mode-night *::before,
+    body.cc-mode-night *::after {
+      box-shadow: none !important;
+      text-shadow: none !important;
+      animation: none !important;
+    }
+    body.cc-mode-night #stage-1,
+    body.cc-mode-night #stage-2,
+    body.cc-mode-night #stage-3,
+    body.cc-mode-night #stage-4,
+    body.cc-mode-night .lamp-stage-bg,
+    body.cc-mode-night .stage1-light-night,
+    body.cc-mode-night .stage2-bg-cyber,
+    body.cc-mode-night .stage2-bg-violet,
+    body.cc-mode-night .stage2-bg-emerald,
+    body.cc-mode-night .stage2-bg-amber,
+    body.cc-mode-night .cyber-grid-bg,
+    body.cc-mode-night .stage3-bg-cyber,
+    body.cc-mode-night .stage3-bg-nebula,
+    body.cc-mode-night .stage3-bg-emerald,
+    body.cc-mode-night .stage3-bg-solar,
+    body.cc-mode-night .stage4-theme-cyber,
+    body.cc-mode-night .stage4-theme-midnight,
+    body.cc-mode-night .stage4-theme-light,
+    body.cc-mode-night #stage-4.cinema-mode-active {
+      background: #07080a !important;
+      background-image: none !important;
+      background-color: #07080a !important;
+      color: #e6e9ef !important;
+    }
+    body.cc-mode-night .bg-\[\#060a12\],
+    body.cc-mode-night .bg-\[\#0b1220\]\/90,
+    body.cc-mode-night .bg-\[\#0b1220\]\/95,
+    body.cc-mode-night .bg-\[\#0c1322\],
+    body.cc-mode-night .bg-slate-900,
+    body.cc-mode-night .bg-slate-900\/40,
+    body.cc-mode-night .bg-slate-900\/70,
+    body.cc-mode-night .bg-slate-900\/75,
+    body.cc-mode-night .bg-slate-900\/80,
+    body.cc-mode-night .bg-slate-900\/85,
+    body.cc-mode-night .bg-slate-900\/90,
+    body.cc-mode-night .bg-slate-950,
+    body.cc-mode-night .bg-slate-950\/55,
+    body.cc-mode-night .bg-slate-950\/60,
+    body.cc-mode-night .bg-slate-950\/65,
+    body.cc-mode-night .bg-slate-950\/75,
+    body.cc-mode-night .bg-slate-950\/80,
+    body.cc-mode-night .bg-slate-950\/85,
+    body.cc-mode-night .bg-slate-950\/90,
+    body.cc-mode-night .bg-slate-950\/95,
+    body.cc-mode-night #stage4-workspace-canvas,
+    body.cc-mode-night #stage-4.cinema-mode-active #stage4-workspace-canvas,
+    body.cc-mode-night #stage-4.cinema-mode-active #stage4-main-article-textarea,
+    body.cc-mode-night .cc-command-drawer,
+    body.cc-mode-night #cc-bot-bubble,
+    body.cc-mode-night .cc-gesture-pip,
+    body.cc-mode-night .cc-gesture-pip-header,
+    body.cc-mode-night .cc-gesture-status-bar,
+    body.cc-mode-night .cc-neon-sliders-panel {
+      background: #0d0f13 !important;
+      background-image: none !important;
+      background-color: #0d0f13 !important;
+      color: #e6e9ef !important;
+      border-color: #1f242d !important;
+      box-shadow: none !important;
+    }
+    body.cc-mode-night .bg-slate-800,
+    body.cc-mode-night .bg-slate-800\/80,
+    body.cc-mode-night .cc-chip-btn {
+      background: #14171d !important;
+      background-image: none !important;
+      background-color: #14171d !important;
+      color: #d4dae3 !important;
+      border-color: #252b36 !important;
+      box-shadow: none !important;
+    }
+    body.cc-mode-night .cc-chip-btn.is-active {
+      background: #1a202c !important;
+      color: #f8fafc !important;
+      border-color: #475569 !important;
+      box-shadow: none !important;
+    }
+    body.cc-mode-night .bg-cyan-500\/10,
+    body.cc-mode-night .bg-cyan-500\/15,
+    body.cc-mode-night .bg-sky-500\/15,
+    body.cc-mode-night .bg-indigo-500\/15,
+    body.cc-mode-night .bg-violet-500\/15,
+    body.cc-mode-night .bg-fuchsia-500\/15,
+    body.cc-mode-night .bg-emerald-500\/15,
+    body.cc-mode-night .bg-amber-500\/15,
+    body.cc-mode-night .bg-rose-500\/10,
+    body.cc-mode-night .bg-rose-500\/15 {
+      background-color: #12151b !important;
+      border-color: #232832 !important;
+      color: #d4dae3 !important;
+      box-shadow: none !important;
+    }
+    body.cc-mode-night .bg-gradient-to-r,
+    body.cc-mode-night #btn-open-topic-center {
+      background-image: none !important;
+      background-color: #1e232c !important;
+      color: #f1f5f9 !important;
+      border-color: #333b49 !important;
+      box-shadow: none !important;
+    }
+    body.cc-mode-night .text-white,
+    body.cc-mode-night .text-slate-100,
+    body.cc-mode-night .text-slate-200,
+    body.cc-mode-night #cc-bot-reply-text {
+      color: #e6e9ef !important;
+    }
+    body.cc-mode-night .text-slate-300,
+    body.cc-mode-night .text-slate-400,
+    body.cc-mode-night .text-slate-500 {
+      color: #8b95a5 !important;
+    }
+    body.cc-mode-night .text-cyan-200,
+    body.cc-mode-night .text-cyan-300,
+    body.cc-mode-night .text-sky-200,
+    body.cc-mode-night .text-sky-300,
+    body.cc-mode-night .text-indigo-200,
+    body.cc-mode-night .text-violet-200,
+    body.cc-mode-night .text-fuchsia-200,
+    body.cc-mode-night .text-emerald-200,
+    body.cc-mode-night .text-emerald-300,
+    body.cc-mode-night .text-amber-200,
+    body.cc-mode-night .text-amber-300,
+    body.cc-mode-night .text-rose-200,
+    body.cc-mode-night .text-rose-400 {
+      color: #cbd5e1 !important;
+    }
+    body.cc-mode-night .orbit-card {
+      background: #0d0f13 !important;
+      border-color: #222731 !important;
+      box-shadow: none !important;
+    }
+    body.cc-mode-night .orbit-card.is-featured {
+      border-color: #475569 !important;
+      box-shadow: none !important;
+    }
+    body.cc-mode-night #orbit-arena {
+      background-color: #090b0e !important;
+      background-image: none !important;
+      border-color: #1d222b !important;
+    }
+    body.cc-mode-night input,
+    body.cc-mode-night textarea,
+    body.cc-mode-night select {
+      background-color: #08090c !important;
+      color: #e6e9ef !important;
+      border-color: #20252f !important;
+      box-shadow: none !important;
+    }
+    body.cc-mode-night #stage4-main-article-textarea {
+      background-color: #08090c !important;
+      color: #e6e9ef !important;
+      box-shadow: none !important;
+    }
+    body.cc-mode-night #stage-4.cc-neon-glow-active #stage4-workspace-canvas::before,
+    body.cc-mode-night .cc-holo-card::after {
+      display: none !important;
+      opacity: 0 !important;
+    }
+    body.cc-mode-night .cc-hud-fab,
+    body.cc-mode-night .cc-gesture-fab,
+    body.cc-mode-night #cc-bot-mode-pill,
+    body.cc-mode-night .cc-universal-light-btn {
+      background: #101318 !important;
+      color: #e2e8f0 !important;
+      border-color: #262c37 !important;
+      box-shadow: none !important;
+    }
+
+    /* NEON MODE across all stages */
+    html.cc-mode-neon,
+    body.cc-mode-neon {
+      --bg-deep: #060a12;
+    }
+    body.cc-mode-neon #stage-1,
+    body.cc-mode-neon #stage-2,
+    body.cc-mode-neon #stage-3,
+    body.cc-mode-neon #stage-4 {
+      box-shadow: inset 0 0 80px rgba(0, 242, 254, 0.06);
+    }
+
   </style>
 </head>
 <body class="bg-[#060a12] text-slate-100">
 
   <!-- Toast Notification Container -->
   <div id="toast-container" aria-live="polite"></div>
+
+  <!-- Global Site Color Switcher (Neon <-> Normal White Mode for Entire Website) -->
+  
 
   <!-- =======================================================================
        PROFILE AVATAR ZOOM LIGHTBOX MODAL (#modal-profile-avatar-zoom)
@@ -1325,6 +1956,8 @@
         >
           إعادة تعيين للافتراضي
         </button>
+
+        <button type="button" data-cycle-all-lighting="true" class="cc-universal-light-btn " title="تبديل الإضاءة في كل المراحل بين أبيض وليلي ونيون"><span>💡</span><span>إضاءة: <span class="cc-lighting-mode-label">نيون</span></span></button>
 
         <div class="flex items-center gap-1.5 rounded-xl border border-slate-800 bg-slate-900/80 px-2.5 py-1.5">
           <span id="lamp-color-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
@@ -1530,6 +2163,8 @@
           إعادة تعيين للافتراضي
         </button>
 
+        <button type="button" data-cycle-all-lighting="true" class="cc-universal-light-btn " title="تبديل الإضاءة في كل المراحل بين أبيض وليلي ونيون"><span>💡</span><span>إضاءة: <span class="cc-lighting-mode-label">نيون</span></span></button>
+
         <span class="rounded-full border border-slate-700/80 bg-slate-900/75 px-3 py-1 text-xs font-bold text-slate-300">
           الواجهة 2 / 4
         </span>
@@ -1620,6 +2255,8 @@
         >
           إعادة تعيين للافتراضي
         </button>
+
+        <button type="button" data-cycle-all-lighting="true" class="cc-universal-light-btn " title="تبديل الإضاءة في كل المراحل بين أبيض وليلي ونيون"><span>💡</span><span>إضاءة: <span class="cc-lighting-mode-label">نيون</span></span></button>
 
         <span class="rounded-full border border-cyan-400/35 bg-cyan-500/10 px-3 py-1 text-xs font-extrabold text-cyan-200">
           المدار التلقائي واللمسي • <span id="stage3-count-badge" class="font-code">5</span>
@@ -2023,6 +2660,8 @@
 
       <div class="rounded-2xl border border-slate-700/70 bg-slate-950/65 backdrop-blur-md p-3 flex flex-wrap items-center justify-between gap-2.5">
         <div class="flex flex-wrap items-center gap-2">
+          <button type="button" data-cycle-all-lighting="true" class="cc-universal-light-btn " title="تبديل الإضاءة في كل المراحل بين أبيض وليلي ونيون"><span>💡</span><span>إضاءة: <span class="cc-lighting-mode-label">نيون</span></span></button>
+
           <button
             id="stage4-btn-comfort-reading"
             type="button"
@@ -5554,6 +6193,7 @@
       <div class="grid grid-cols-2 gap-2">
         <button id="cc-hud-sound-btn" type="button" class="cc-chip-btn is-active">🔊 صوت التفاعل: يعمل</button>
         <button id="cc-hud-orbit-boost-btn" type="button" class="cc-chip-btn">⚡ تسريع المدار</button>
+        <button id="cc-hud-normal-color-btn" type="button" class="cc-chip-btn col-span-full">☀️ تحويل الموقع للون عادي / أبيض</button>
       </div>
     </div>
 
@@ -6590,5 +7230,141 @@ ${snippet || cleanBody.slice(0, 180)}
     });
   })();
 </script>
+
+  
+  <script>
+    (function initUniversalLightingModesAllStages() {
+      const STORAGE_LIGHT_KEY = 'codecraft_universal_lighting_mode_v2';
+      const MODES = {
+        white: {
+          label: 'أبيض',
+          bodyClass: 'cc-mode-white',
+          stage1Class: 'stage1-light-white',
+          accent: '#2563eb'
+        },
+        night: {
+          label: 'ليلي',
+          bodyClass: 'cc-mode-night',
+          stage1Class: 'stage1-light-night',
+          accent: '#818cf8'
+        },
+        neon: {
+          label: 'نيون',
+          bodyClass: 'cc-mode-neon',
+          stage1Class: 'stage1-light-neon',
+          accent: '#00f2fe'
+        }
+      };
+      const ORDER = ['white', 'night', 'neon'];
+
+      const stage1El = document.getElementById('stage-1');
+      const hudBtn = document.getElementById('cc-hud-normal-color-btn');
+
+      let currentMode = 'neon';
+      try {
+        const saved = localStorage.getItem(STORAGE_LIGHT_KEY);
+        if (saved && MODES[saved]) currentMode = saved;
+      } catch (_) {}
+
+      function applyLightingColorsToLamp(accent, isNightFlat = false) {
+        const effectiveAccent = isNightFlat ? '#475569' : accent;
+        document.documentElement.style.setProperty('--lamp-accent', effectiveAccent);
+        const lens = document.getElementById('lamp-lens-glow');
+        const bead = document.getElementById('lamp-chain-bead');
+        const beamGroup = document.getElementById('lamp-beam-group');
+        const floorGlow = document.getElementById('lamp-floor-glow');
+        ['beam-stop-1', 'beam-stop-2', 'beam-stop-3', 'floor-stop-1', 'floor-stop-2'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.setAttribute('stop-color', effectiveAccent);
+            if (isNightFlat) el.setAttribute('stop-opacity', '0');
+          }
+        });
+        if (beamGroup) beamGroup.style.opacity = isNightFlat ? '0' : '';
+        if (floorGlow) floorGlow.style.opacity = isNightFlat ? '0' : '';
+        if (lens) lens.setAttribute('fill', effectiveAccent);
+        if (bead) bead.setAttribute('fill', effectiveAccent);
+      }
+
+      function applyUniversalLightingMode(modeKey) {
+        const key = MODES[modeKey] ? modeKey : 'neon';
+        currentMode = key;
+        const cfg = MODES[key];
+
+        // Remove legacy normal mode class if present
+        document.documentElement.classList.remove('cc-site-normal-mode');
+        document.body.classList.remove('cc-site-normal-mode');
+
+        Object.values(MODES).forEach((m) => {
+          document.documentElement.classList.remove(m.bodyClass);
+          document.body.classList.remove(m.bodyClass);
+          if (stage1El) stage1El.classList.remove(m.stage1Class);
+        });
+
+        document.documentElement.classList.add(cfg.bodyClass);
+        document.body.classList.add(cfg.bodyClass);
+        if (stage1El) stage1El.classList.add(cfg.stage1Class);
+
+        document.querySelectorAll('.cc-lighting-mode-label').forEach((el) => {
+          el.textContent = cfg.label;
+        });
+
+        const legacyLabel = document.getElementById('stage1-lighting-mode-label');
+        if (legacyLabel) legacyLabel.textContent = cfg.label;
+
+        applyLightingColorsToLamp(cfg.accent, key === 'night');
+
+        const tableLine = document.querySelector('#lamp-svg line[y1="264"]');
+        const stage4Textarea = document.getElementById('stage4-main-article-textarea');
+        if (key === 'night') {
+          if (tableLine) tableLine.setAttribute('stroke', '#1e242d');
+          if (stage4Textarea) {
+            stage4Textarea.style.backgroundColor = '#08090c';
+            stage4Textarea.style.color = '#e6e9ef';
+            stage4Textarea.style.boxShadow = 'none';
+          }
+          const wsCanvas = document.getElementById('stage4-workspace-canvas');
+          if (wsCanvas) {
+            wsCanvas.style.boxShadow = 'none';
+            wsCanvas.style.borderColor = '#1f242d';
+          }
+        } else if (key === 'white') {
+          if (tableLine) tableLine.setAttribute('stroke', '#94a3b8');
+          if (stage4Textarea) {
+            stage4Textarea.style.backgroundColor = '';
+            stage4Textarea.style.color = '';
+          }
+        } else {
+          if (tableLine) tableLine.setAttribute('stroke', '#334155');
+          if (stage4Textarea) {
+            stage4Textarea.style.backgroundColor = '';
+            stage4Textarea.style.color = '';
+          }
+        }
+
+        if (hudBtn) {
+          hudBtn.textContent = `إضاءة جميع المراحل: ${cfg.label}`;
+        }
+
+        try {
+          localStorage.setItem(STORAGE_LIGHT_KEY, key);
+        } catch (_) {}
+      }
+
+      function cycleUniversalLightingMode() {
+        const idx = Math.max(0, ORDER.indexOf(currentMode));
+        const nextKey = ORDER[(idx + 1) % ORDER.length];
+        applyUniversalLightingMode(nextKey);
+      }
+
+      document.querySelectorAll('[data-cycle-all-lighting="true"], #btn-cycle-lighting-mode').forEach((btn) => {
+        btn.addEventListener('click', cycleUniversalLightingMode);
+      });
+      hudBtn?.addEventListener('click', cycleUniversalLightingMode);
+
+      applyUniversalLightingMode(currentMode);
+    })();
+  </script>
+
 </body>
 </html>
